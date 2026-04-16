@@ -1,0 +1,33 @@
+services:
+  # Backend Web Service
+  - type: web
+    name: mern-backend
+    env: docker
+    dockerContext: backend
+    dockerfilePath: backend/DockerFile
+    plan: free # Change to a higher plan if needed
+    envVars:
+      - key: PORT
+        value: 3000
+      - key: ATLAS_URI
+        sync: false # You will set this in Render dashboard
+      - key: AWS_ACCESS_KEY
+        sync: false
+      - key: AWS_SECERT_KEY
+        sync: false
+      - key: SECRETKEY
+        sync: false
+
+  # Frontend Web Service (using Docker/Nginx)
+  - type: web
+    name: mern-frontend
+    env: docker
+    dockerContext: frontend
+    dockerfilePath: frontend/DockerFile
+    plan: free
+    envVars:
+      - key: VITE_API_URL
+        fromService:
+          name: mern-backend
+          type: web
+          property: host
