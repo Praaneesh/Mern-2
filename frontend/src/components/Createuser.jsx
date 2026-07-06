@@ -38,12 +38,12 @@ export function CreateUser(){
                 
                 <div className="form-group">
                     <label className="form-label">Full Name</label>
-                    <input className="form-input" type="text" id="name" placeholder="John Doe" onChange={handleChange} required/>
+                    <input className="form-input" type="text" id="name" placeholder="Your Name" onChange={handleChange} required/>
                 </div>
 
                 <div className="form-group">
                     <label className="form-label">Email Address</label>
-                    <input className="form-input" type="email" id="email" placeholder="john@example.com" onChange={handleChange} required/>
+                    <input className="form-input" type="email" id="email" placeholder="Your Email" onChange={handleChange} required/>
                 </div>
 
                 <div className="form-group">

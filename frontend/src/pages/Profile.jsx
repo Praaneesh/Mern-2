@@ -26,7 +26,7 @@ export function Profile(){
                 <h1 style={{color: 'white', marginBottom: '8px'}}>{user.name}</h1>
                 <p style={{opacity: 0.9}}>{user.email}</p>
                 <div style={{marginTop: '16px', fontSize: '14px', fontWeight: 600, background: 'rgba(255,255,255,0.2)', padding: '4px 12px', borderRadius: '20px', width: 'fit-content'}}>
-                    Member since: {user.joinDate.slice(0,10) || '2024'}
+                    Member since: {user.joinDate ? new Date(user.joinDate).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' }) : '2024'}
                 </div>
             </div>
 
